@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SD Dashboard</title>
+</head>
+<body>
+<h2>SD Dashboard</h2>
+
+<!-- 1. Enter username and load tasks -->
+<label>Your username:</label>
+<input type="text" id="username" required>
+<button onclick="loadTasks()">View My Tasks</button>
+
+<h3>My Tasks</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody id="taskTableBody">
+    <!-- rows will be added here -->
+    </tbody>
+</table>
+
+<!-- 2. Update task status -->
+<h3>Update Task Status</h3>
+<label>Task ID:</label>
+<input type="number" id="taskId">
+<label>New Status:</label>
+<select id="newStatus">
+    <option value="NEW">NEW</option>
+    <option value="IN_PROGRESS">IN_PROGRESS</option>
+    <option value="DONE">DONE</option>
+</select>
+<button onclick="updateStatus()">Update</button>
+
+<script>
+function loadTasks() {
+    const username = document.getElementById('username').value;
+    fetch('/api/task/by-user/' + username)
+        .then(r => r.json())
+        .then(tasks => {
+            const tbody = document.getElementById('taskTableBody');
+            tbody.innerHTML = '';
+            tasks.forEach(t => {
+                const tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td>' + t.id + '</td>' +
+                    '<td>' + t.title + '</td>' +
+                    '<td>' + t.description + '</td>' +
+                    '<td>' + t.status + '</td>';
+                tbody.appendChild(tr);
+            });
+        });
+}
+
+function updateStatus() {
+    const id = document.getElementById('taskId').value;
+    const status = document.getElementById('newStatus').value;
+
+    fetch('/api/task/' + id + '/status?status=' + status, {
+        method: 'PATCH'
+    })
+    .then(r => r.json())
+    .then(() => {
+        alert('Status updated');
+        loadTasks();
+    });
+}
+</script>
+</body>
+</html>

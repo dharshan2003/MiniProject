@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h2>Login</h2>
+
+<form method="post" action="/api/user/login-form">
+    <label>Username:</label>
+    <input type="text" name="username" required><br><br>
+
+    <label>Password:</label>
+    <input type="password" name="password" required><br><br>
+
+    <button type="submit">Login</button>
+</form>
+
+<p>After you click Login, if the credentials are correct you will be redirected
+   to the TeamLead or SD dashboard based on your role.</p>
+</body>
+</html>

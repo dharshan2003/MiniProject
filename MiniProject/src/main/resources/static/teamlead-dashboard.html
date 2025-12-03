@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TeamLead Dashboard</title>
+</head>
+<body>
+<h2>TeamLead Dashboard</h2>
+
+<!-- Create task -->
+<h3>Create Task</h3>
+<form method="post" action="/api/task/create">
+    <label>Title:</label>
+    <input type="text" name="title" required><br><br>
+
+    <label>Description:</label>
+    <input type="text" name="description" required><br><br>
+
+    <label>Assign To (username):</label>
+    <input type="text" name="assignedTo" required><br><br>
+
+    <button type="submit">Create Task</button>
+</form>
+
+<hr>
+
+<!-- Update task -->
+<h3>Update Task</h3>
+<form method="post" action="/api/task/update">
+    <label>Task ID:</label>
+    <input type="number" name="id" required><br><br>
+
+    <label>New Title:</label>
+    <input type="text" name="title" required><br><br>
+
+    <label>New Description:</label>
+    <input type="text" name="description" required><br><br>
+
+    <label>Assign To (username):</label>
+    <input type="text" name="assignedTo" required><br><br>
+
+    <label>Status:</label>
+    <select name="status" required>
+        <option value="NEW">NEW</option>
+        <option value="IN_PROGRESS">IN_PROGRESS</option>
+        <option value="DONE">DONE</option>
+    </select><br><br>
+
+    <button type="submit">Update Task</button>
+</form>
+
+<hr>
+
+<!-- Delete task -->
+<h3>Delete Task</h3>
+<form method="post" action="/api/task/delete">
+    <label>Task ID:</label>
+    <input type="number" name="id" required><br><br>
+    <button type="submit">Delete Task</button>
+</form>
+
+</body>
+</html>
